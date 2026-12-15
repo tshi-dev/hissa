@@ -5,49 +5,53 @@
   <img src="docs/logo.svg" width="300" alt="Hissa, حصة">
 </picture>
 
-**The timetable, cover lessons and student activities, on every teacher's phone.**
+**الجدول والانتظار والنشاط الطلابي في جوال كل معلم**
 
-[العربية](README.ar.md) &nbsp; [Proposal](PROPOSAL.md) &nbsp; [Set it up](#set-it-up-for-a-school) &nbsp; [Contribute](CONTRIBUTING.md)
+[المقترح](PROPOSAL.md) &nbsp; [التشغيل في مدرسة](#التشغيل-في-مدرسة) &nbsp; [English](README.en.md)
 
 </div>
 
-![A teacher's cover duty, the principal choosing who covers a lesson, and the ready message](docs/hero.png)
+![تكليف انتظار عند المعلم، واختيار المدير لمن ينوب، والرسالة الجاهزة](docs/hero.png)
 
-Hissa (حصة, "a class period") is an Arabic web portal for one school. It is a static site with a Supabase database behind it. There is no framework and no server to maintain.
+<div dir="rtl">
 
-**Every name in this repository is invented.** The school, staff, timetable and numbers are sample data.
+«حصة» بوابة عربية لمدرسة واحدة. هي موقع ثابت خلفه قاعدة بيانات Supabase، ولا تحتاج إلى خادم يُدار.
 
-The [proposal](PROPOSAL.md) explains the problem, the idea and what could come next.
+**كل الأسماء هنا مخترعة.** المدرسة والمنسوبون والجدول والأرقام بيانات تجريبية.
 
-## How a cover lesson works
+يشرح [المقترح](PROPOSAL.md) المشكلة والفكرة وما يمكن إضافته لاحقًا.
 
-1. The principal taps the absent teacher's lesson.
-2. The portal lists who is free that period: reserves first, then whoever has the fewest lessons that day.
-3. One tap assigns the cover. The teacher gets a notification, and a WhatsApp message is ready to send.
-4. The duty appears at the top of the teacher's own page.
+## كيف يتم تكليف الانتظار
 
-## What each person gets
+1. يضغط المدير على حصة المعلم الغائب.
+2. تعرض البوابة المتفرغين في تلك الحصة: المنتظرون أولًا، ثم الأقل حصصًا في ذلك اليوم.
+3. بضغطة واحدة يُكلَّف المعلم، فيصله إشعار وتُجهَّز له رسالة واتساب.
+4. يظهر التكليف في أعلى صفحة المعلم.
 
-| Who | What they can do |
+## ماذا يرى كل شخص
+
+| الشخص | ما يمكنه فعله |
 | --- | --- |
-| Visitor | See published activities, competitions and the school's totals |
-| Teacher | See their own timetable, current lesson, cover duties and activity lessons, and nobody else's |
-| Principal | Pick an absent teacher, see who is free that period, assign cover by notification or WhatsApp |
-| Activity coordinator | Record activities with photos, write and print reports, track the activity plan, export the register to Excel, restore a backup |
+| الزائر | يرى الأنشطة المنشورة والمسابقات وإحصاءات المدرسة |
+| المعلم | يرى جدوله وحصته الحالية وتكليفات الانتظار وحصص نشاطه، ولا يرى جدول غيره |
+| المدير | يحدد الغائب، ويرى المتفرغين في تلك الحصة، ويكلّف من ينوب بإشعار أو رسالة واتساب |
+| رائد النشاط | يسجل الأنشطة بصورها، ويكتب التقارير ويطبعها، ويتابع الخطة، ويصدّر السجل إلى Excel، ويسترجع النسخ الاحتياطية |
 
-## Screens
+## الشاشات
 
-| Home | Activities | Register | Activity plan |
+| الرئيسية | الأنشطة | السجل | خطة النشاط |
 | --- | --- | --- | --- |
-| <img src="docs/home.png" alt="Home page with the school's activity numbers"> | <img src="docs/activities.png" alt="Published activities with their pictures"> | <img src="docs/register.png" alt="Register of completed activity programmes"> | <img src="docs/plan.png" alt="Progress of the activity plan by class"> |
+| <img src="docs/home.png" alt="الصفحة الرئيسية"> | <img src="docs/activities.png" alt="الأنشطة المنشورة"> | <img src="docs/register.png" alt="سجل البرامج المنفذة"> | <img src="docs/plan.png" alt="نسبة تنفيذ الخطة"> |
 
-Reports print on one page, with the pictures and signatures in place:
+ويُطبع تقرير النشاط في صفحة واحدة:
 
-<img src="docs/report.png" width="460" alt="A printed activity report">
+<img src="docs/report.png" width="460" alt="تقرير نشاط مطبوع">
 
-## Try it on your computer
+## التجربة على جهازك
 
-You need Python 3.10 or newer.
+تحتاج إلى Python 3.10 أو أحدث.
+
+<div dir="ltr">
 
 ```
 pip install -r requirements.txt
@@ -55,79 +59,33 @@ python build.py
 python -m http.server 8000 -d dist
 ```
 
-Open http://localhost:8000. The public pages work straight away. Logging in needs the database below.
+</div>
 
-## Set it up for a school
+ثم افتح http://localhost:8000. تعمل الصفحات العامة مباشرة، أما الدخول فيحتاج إلى قاعدة البيانات أدناه.
 
-1. Create a Supabase project. Put its URL and publishable key in `config.json`, with the school's names.
-2. Replace the files in `data/` with the school's own. `schedule.json` rows are `[class, subject, teacher, day 0 to 4, period]`, and `wait.json` keys are `day|period|order`. Teacher names must be spelled the same in every file.
-3. Run `python seed.py`. It writes `supabase/seed.sql`, plus `codes.csv` with a random login code for each person.
-4. In the Supabase SQL editor run `schema.sql`, then `extras.sql`, then `seed.sql`.
-5. Run `python build.py` and upload the `dist` folder to any static host, such as Netlify.
+## التشغيل في مدرسة
 
-Running `seed.py` again makes new codes for everyone.
+1. أنشئ مشروعًا في Supabase، واكتب رابطه ومفتاحه العام وأسماء المدرسة في `config.json`.
+2. ضع جدول المدرسة وبياناتها في مجلد `data`، مع كتابة اسم كل معلم بالصيغة نفسها في كل الملفات.
+3. شغّل `python seed.py` لإنشاء رمز دخول عشوائي لكل شخص في الملف `codes.csv`.
+4. نفّذ في Supabase الملفات `schema.sql` ثم `extras.sql` ثم `seed.sql`.
+5. شغّل `python build.py` وارفع مجلد `dist` إلى أي استضافة.
 
-Keep a real school's `data/` folder in a private repository. `dist` never contains teacher names except the coordinator and principal from `config.json`.
+التفاصيل والخدمات الاختيارية في [الشرح الإنجليزي](README.en.md#set-it-up-for-a-school).
 
-### Optional parts
+## تنبيهات
 
-Each one is a Supabase Edge Function. Deploy it with JWT verification off, because the function checks the person's code itself. The portal works without them.
+- احفظ بيانات المدرسة الحقيقية في مستودع خاص، ولا تنشر `codes.csv`.
+- رمز الدخول من ستة أرقام يناسب الجداول، ولا يناسب الدرجات أو السجلات الصحية.
+- صور الطلاب تصبح عامة عند نشر النشاط، فاحصل على الموافقة اللازمة أولًا.
+- يوقف Supabase المشاريع المجانية قليلة الاستخدام حتى يعيد صاحبها تشغيلها.
 
-| Function | Purpose | Secrets |
-| --- | --- | --- |
-| `portal-push` | Phone notifications for cover duties | `VAPID_PUBLIC_KEY`, `VAPID_SUBJECT` (a `mailto:` address). Put the public key in `config.json` and the private key in table `portal_cfg` under `vapid_priv` |
-| `portal-ai` | Drafts activity reports, only when asked | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` |
-| `portal-drive` | Copies reports and backups to Google Drive | `GDRIVE_CLIENT_ID`, `GDRIVE_CLIENT_SECRET`, `GDRIVE_REFRESH_TOKEN`, and optionally `DRIVE_ROOT` |
+## المشاركة في التطوير
 
-### Your authority's Excel register
+نرحب بالأفكار والبلاغات والتعديلات بالعربية أو الإنجليزية. لا ترفق أي بيانات مدرسة حقيقية. التفاصيل في [دليل المشاركة](CONTRIBUTING.md)، وللإبلاغ عن ثغرة راجع [صفحة الأمان](SECURITY.md).
 
-The export fills a plain workbook made by `xlsx_template.py`. To fill an official one instead, see the note at the end of `build.py`.
+## الرخصة
 
-## How it is built
+رخصة MIT: يمكن لأي مدرسة استخدام المشروع وتعديله مجانًا.
 
-```mermaid
-flowchart LR
-  P[Phone browser] -->|static files| H[Any static host]
-  P -->|login code| D[(Supabase database)]
-  D -->|only that person's rows| P
-  P -.optional.-> F[Edge Functions]
-  F -.-> N[Notifications, AI drafts, Google Drive]
-```
-
-| Path | What it holds |
-| --- | --- |
-| `config.json` | School names and the database address |
-| `data/` | Sample timetable, reserves, activity plan and register |
-| `src/` | The portal's code and styles |
-| `build.py` | Puts everything together in `dist/` |
-| `seed.py` | Makes the login codes and the database's first data |
-| `supabase/` | Database tables, access rules and the optional functions |
-| `tests/` | Browser tests against a fake database |
-
-The browser can read one table directly, `portal_state`, which holds only what is published. Everything private goes through a database function that checks the code and returns only what that person may see.
-
-## Tests
-
-The tests run the built site in a browser against a fake database.
-
-```
-playwright install chromium
-python build.py
-python tests/e2e_mock.py
-```
-
-Run the other files in `tests/` the same way. `bell_mock.py` and `weekend_mock.py` also need the project folder, and `bell_mock.py` an output folder: `python tests/bell_mock.py . .`
-
-GitHub runs all of them on every change. They expect the sample data and names that come with the repository.
-
-## Limits to know about
-
-- Login is a six digit code. Twenty wrong tries from one address within ten minutes block that address. That suits a timetable. It does not suit grades or medical records.
-- Supabase pauses free projects that see little use, and the portal stops until someone resumes the project. Check it after a school holiday.
-- Photos of pupils become public when an activity is published. Get the consent your school requires first.
-
-## License
-
-MIT. `assets/` also contains JSZip and html2canvas, under their own licences. The word in the logo is drawn from the [Cairo](https://fonts.google.com/specimen/Cairo) typeface, SIL Open Font License.
-
-To use your school's own logo in the portal, replace `assets/logo.png`.
+</div>

@@ -18,4 +18,4 @@ Bug reports, ideas and pull requests are welcome, in Arabic or English.
 - Access rules belong in the database functions. Hiding something on the page does not protect it.
 - New names or addresses go in `config.json`, not in the code.
 
-For larger ideas, open an issue first. The list in [PROPOSAL.md](PROPOSAL.md) is a good place to start.
+For larger ideas, open an issue first. The list in [PROPOSAL.en.md](PROPOSAL.en.md) is a good place to start.
