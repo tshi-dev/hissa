@@ -1,0 +1,10 @@
+dist/
+__pycache__/
+z_*.png
+zz.png
+t1.jpg
+rep.pdf
+data/tpl.json
+.env
+supabase/seed.sql
+codes.csv

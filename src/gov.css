@@ -1,0 +1,33 @@
+/* Design 3 «المنصات الحكومية» (mockups/designs.html .t3): green header, white bordered cards, centred stats and tiles. Loaded last; overrides app.css + v2.css. --tx = green used as text (lighter in dark for contrast). */
+:root{--bg:#f3f6f4;--card:#fff;--fg:#0c2e22;--mut:#557062;--line:#d7e5dd;--teal:#1b8354;--teal2:#1b8354;--tint:#e7f4ed;--ok:#14633f;--okbg:#e7f4ed;--tx:#1b8354;--brass:#0f5a3a;--warnbg:#fff6dc;--warnfg:#5c4300;--warnln:#ecd38a}
+.top{border-bottom:0;border-radius:0 0 22px 22px}.top .in{padding-block:14px}
+h2{font-size:18px}.wrap>h2{padding-inline-start:0}.wrap>h2::before{display:none}
+.card,.item,.tile,.nm,.per,.wd{border-radius:16px}
+.hero{background:var(--card);background-image:none;color:var(--fg);border:1px solid var(--line);border-radius:16px;padding:14px;gap:12px}.hero::after,.hlogo{display:none}
+.hero h2{color:var(--tx);font-size:24px}.hero .tag{color:var(--mut);max-width:none}.hero .term{border-color:var(--line)}
+.lead-stat{border-top-color:var(--line)}.lead-stat b{color:var(--tx)}
+.stat{border-inline-start:1px solid var(--line);border-radius:14px;text-align:center}.stat b{color:var(--tx)}
+.tile{justify-items:center;text-align:center}.tile .ic{width:44px;height:44px;border-radius:50%;color:var(--tx)}.tile small{justify-content:center}
+.hello{border-inline-start:1px solid var(--line);border-radius:16px}.hello b{color:var(--tx);font-size:22px}.hello small{color:var(--mut)}
+.tabs button[aria-current="page"]{background:transparent;color:var(--tx)}
+button.btn.ghost,.nav .btn.ghost,.rail button{color:var(--tx);border-color:var(--tx)}.rail button{border:0}
+.alert{background:var(--warnbg);color:var(--warnfg);border:1px solid var(--warnln);border-radius:16px}
+.save .in{background:#0c2e22;color:#fff;border:1px solid var(--line)}.save button{background:#fff;color:#0c2e22}
+.otp{position:relative;display:flex;gap:8px;direction:ltr;margin:16px 0 4px;cursor:text}
+.otp i{width:44px;height:54px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center}
+.otp i.on::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--fg)}
+.otp:focus-within i.cur{border-color:var(--teal);box-shadow:0 0 0 3px var(--tint)}
+.otp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;padding:0;direction:ltr}
+@media (prefers-reduced-motion:no-preference){.otp.shake{animation:shake .35s}}
+.nm.off{color:var(--mut);font-weight:400;background:transparent;border-style:dashed;cursor:default}
+.next{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:var(--tint);border:1px solid #bfe0cf}
+.next .n{width:46px;height:46px;display:grid;place-items:center;font-weight:900;font-size:22px;border-radius:14px;background:var(--teal);color:#fff;flex:none}
+.next div{flex:1;display:grid;min-width:0}.next small{font-size:12px;color:var(--mut)}.next b{font-size:18px}.next i{font-style:normal;font-size:13px;color:var(--mut)}.next em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--tx)}
+.sw{flex:none;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+/* centre the portal title block */
+.hero{text-align:center;justify-items:center}.hero .term{margin-inline:auto}.lead-stat{justify-content:center;width:100%}
+.msg.mine{background:var(--card);border:1px solid var(--line);justify-self:start}
+.rcard{background:var(--bg);border-radius:12px;padding:8px 12px}.rcard summary{cursor:pointer;font-weight:700;color:var(--tx)}.rcard ol{margin:4px 0 8px;padding-inline-start:20px;font-size:14px}.rcard>b{display:block;margin-top:8px;font-size:14px}
+/* stat text centred in its box, vertically too */
+.stat{display:flex;flex-direction:column;justify-content:center;align-items:center}
+.setup{display:grid;gap:8px;background:var(--card);border:2px solid var(--teal);border-radius:16px;padding:14px}.setup.warn{border-color:var(--warnln);background:var(--warnbg)}.setup b{font-size:16px}.setup ol{margin:0;padding-inline-start:20px;display:grid;gap:4px}.ok-line{color:var(--tx);font-weight:700}

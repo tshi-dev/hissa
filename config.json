@@ -1,0 +1,13 @@
+{
+  "portal": "بوابة مدرسة المثال",
+  "short": "مدرسة المثال",
+  "school_g": "مدرسة المثال الابتدائية",
+  "school_t": "مدرسة المثال لتحفيظ القرآن الكريم",
+  "department": "إدارة التعليم بالمنطقة",
+  "coordinator": "راشد بن سالم الواحة",
+  "coordinator_short": "راشد الواحة",
+  "principal": "ماجد بن فارس الريحان",
+  "supabase_url": "https://your-project.supabase.co",
+  "supabase_key": "YOUR_PUBLISHABLE_KEY",
+  "vapid_public": ""
+}
